@@ -1,102 +1,64 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Lords Mobile – Manor Rebuild Decision Tool</title>
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #0f172a;
-        color: #e5e7eb;
-        margin: 0;
-        padding: 20px;
-    }
-    a.back {
-        color: #a5b4fc;
-        text-decoration: none;
-        display: inline-block;
-        margin-bottom: 10px;
-    }
-    h1 { color: #38bdf8; }
-    h2 { color: #a5b4fc; margin-top: 25px; }
-    .container { max-width: 1050px; margin: auto; }
-    .grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-    .box {
-        background: #020617;
-        padding: 15px;
-        border-radius: 12px;
-        box-shadow: 0 0 0 1px #1e293b;
-    }
-    label { display: block; margin-top: 10px; font-size: 0.9rem; }
-    input {
-        width: 100%;
-        padding: 8px;
-        margin-top: 4px;
-        border-radius: 6px;
-        border: none;
-        background: #1e293b;
-        color: #e5e7eb;
-    }
-    .tier-select {
-        display: flex;
-        gap: 10px;
-        margin: 15px 0;
-    }
-    .tier-btn {
-        flex: 1;
-        padding: 10px;
-        border-radius: 20px;
-        border: 1px solid #334155;
-        background: #020617;
-        color: #e5e7eb;
-        cursor: pointer;
-        text-align: center;
-    }
-    .tier-btn.active {
-        border-color: #facc15;
-        color: #facc15;
-    }
-    .result { margin-top: 6px; }
-    .yes { color: #22c55e; font-weight: bold; }
-    .no { color: #ef4444; font-weight: bold; }
-    .footer {
-        margin-top: 40px;
-        padding-top: 15px;
-        border-top: 1px solid #1e293b;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 0.85rem;
-        color: #9ca3af;
-    }
-    .donate {
-        background: #facc15;
-        color: #020617;
-        padding: 8px 14px;
-        border-radius: 20px;
-        text-decoration: none;
-        font-weight: bold;
-    }
-    .rss-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin-top: 10px;
-    }
-    .rss-box {
-        background: #020617;
-        padding: 10px;
-        border-radius: 8px;
-        text-align: center;
-        box-shadow: 0 0 0 1px #1e293b;
-    }
+body { font-family: Arial; background:#0f172a; color:#e5e7eb; margin:0; padding:20px; }
+a.back { color:#a5b4fc; text-decoration:none; display:inline-block; margin-bottom:10px; }
+h1 { color:#38bdf8; }
+h2 { color:#a5b4fc; margin-top:25px; }
+.container { max-width:1050px; margin:auto; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.box { background:#020617; padding:15px; border-radius:12px; box-shadow:0 0 0 1px #1e293b; }
+label { display:block; margin-top:10px; font-size:0.9rem; }
+input,select { width:100%; padding:8px; margin-top:4px; border-radius:6px; border:none; background:#1e293b; color:#e5e7eb; }
+
+.tier-select { display:flex; gap:10px; margin:15px 0; }
+.tier-btn { flex:1; padding:10px; border-radius:20px; border:1px solid #334155; background:#020617; color:#e5e7eb; cursor:pointer; text-align:center; }
+.tier-btn.active { border-color:#facc15; color:#facc15; }
+
+.result { margin-top:6px; }
+.yes { color:#22c55e; font-weight:bold; }
+.no { color:#ef4444; font-weight:bold; }
+
+.footer {
+margin-top:40px;
+padding-top:15px;
+border-top:1px solid #1e293b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:0.85rem;
+color:#9ca3af;
+}
+
+.donate {
+background:#facc15;
+color:#020617;
+padding:8px 14px;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.rss-grid {
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+margin-top:10px;
+}
+
+.rss-box {
+background:#020617;
+padding:10px;
+border-radius:8px;
+text-align:center;
+box-shadow:0 0 0 1px #1e293b;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -105,41 +67,90 @@
 <h1>Lords Mobile – Manor Rebuild Decision Tool</h1>
 
 <div class="tier-select">
-    <div class="tier-btn" onclick="setTier(1)">T1</div>
-    <div class="tier-btn" onclick="setTier(2)">T2</div>
-    <div class="tier-btn active" onclick="setTier(3)">T3</div>
-    <div class="tier-btn" onclick="setTier(4)">T4</div>
+<div class="tier-btn" onclick="setTier(1)">T1</div>
+<div class="tier-btn" onclick="setTier(2)">T2</div>
+<div class="tier-btn active" onclick="setTier(3)">T3</div>
+<div class="tier-btn" onclick="setTier(4)">T4</div>
 </div>
 
 <div class="grid">
 <div class="box">
 <h2>Inputs</h2>
-<label>Available Speedups (days)<input id="speedups" type="number" value="200"></label>
-<label>Current Training Speed (%)<input id="trainSpeed" type="number" value="339.26"></label>
-<label>Build Speed (%)<input id="buildSpeed" type="number" value="510.26"></label>
-<label>Current Manors<input id="curManors" type="number" value="1"></label>
-<label>Current Infirmaries<input id="curInfs" type="number" value="15"></label>
+
+<label>Available Speedups (days)
+<input id="speedups" type="number" value="200">
+</label>
+
+<label>Current Training Speed (%)
+<input id="trainSpeed" type="number" value="339.26">
+</label>
+
+<label>Build Speed (%)
+<input id="buildSpeed" type="number" value="510.26">
+</label>
+
+<label>Current Manors
+<input id="curManors" type="number" value="1">
+</label>
+
+<label>Current Infirmaries
+<input id="curInfs" type="number" value="15">
+</label>
+
+<hr style="margin:20px 0;border-color:#1e293b">
+
+<h2>Training Resource Cost</h2>
+
+<label>Subsidy (%)
+<input id="subsidy" type="number" value="0" min="0" max="40">
+</label>
+
+<label>Troop Type
+<select id="troopType">
+<option value="inf">Infantry</option>
+<option value="rng">Ranged</option>
+<option value="cav">Cavalry</option>
+<option value="sie">Siege</option>
+</select>
+</label>
+
 </div>
 
 <div class="box">
 <h2>Results</h2>
+
 <div class="result">Tier: <strong id="tierLabel">T3</strong></div>
 <div class="result">Rebuild cost (days): <strong id="rebuildCost"></strong></div>
 <div class="result">Troops before rebuild: <strong id="before"></strong></div>
 <div class="result">Troops after rebuild: <strong id="after"></strong></div>
 <div class="result">Difference: <strong id="diff"></strong></div>
 <div class="result" id="decision"></div>
+
 </div>
 </div>
 
 <div class="box">
 <h2>Total Resource Cost (Rebuild)</h2>
+
 <div class="rss-grid">
-    <div class="rss-box">Food<br><strong id="food"></strong></div>
-    <div class="rss-box">Stone<br><strong id="stone"></strong></div>
-    <div class="rss-box">Wood<br><strong id="wood"></strong></div>
-    <div class="rss-box">Ore<br><strong id="ore"></strong></div>
+<div class="rss-box">Food<br><strong id="food"></strong></div>
+<div class="rss-box">Stone<br><strong id="stone"></strong></div>
+<div class="rss-box">Wood<br><strong id="wood"></strong></div>
+<div class="rss-box">Ore<br><strong id="ore"></strong></div>
 </div>
+</div>
+
+<div class="box">
+<h2>Training Resource Cost</h2>
+
+<div class="rss-grid">
+<div class="rss-box">Food<br><strong id="trainFood">—</strong></div>
+<div class="rss-box">Stone<br><strong id="trainStone">—</strong></div>
+<div class="rss-box">Wood<br><strong id="trainWood">—</strong></div>
+<div class="rss-box">Ore<br><strong id="trainOre">—</strong></div>
+<div class="rss-box">Gold<br><strong id="trainGold">—</strong></div>
+</div>
+
 </div>
 
 <div class="footer">
@@ -148,95 +159,149 @@
 ☕ Buy me a coffee!
 </a>
 </div>
+
 </div>
 
 <script>
+
 let tier = 3;
 
 const baseTimes = {
-    1: 0.00017361295,
-    2: 0.00034722590,
-    3: 0.00069444657,
-    4: 1200000 / 86400 / 10000
+1:0.00017361295,
+2:0.00034722590,
+3:0.00069444657,
+4:1200000/86400/10000
 };
 
-const manorCost = {
-    food: 8800075,
-    stone: 13467017,
-    wood: 13467017,
-    ore: 9875650
+const troopCosts = {
+1:{base:50,gold:0},
+2:{base:100,gold:5},
+3:{base:150,gold:10},
+4:{base:1000,gold:500}
 };
 
-const infirmCost = {
-    food: 26413218,
-    stone: 33016523,
-    wood: 52826440,
-    ore: 19809909
+const manorCost={
+food:8800075,
+stone:13467017,
+wood:13467017,
+ore:9875650
 };
 
-function setTier(t) {
-    tier = t;
-    document.querySelectorAll(".tier-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tier-btn")[t-1].classList.add("active");
-    document.getElementById("tierLabel").textContent = "T" + t;
-    calc();
-}
+const infirmCost={
+food:26413218,
+stone:33016523,
+wood:52826440,
+ore:19809909
+};
 
-function calc() {
-    const speedups = +speedupsEl.value;
-    const trainSpeed = +trainSpeedEl.value;
-    const buildSpeed = +buildSpeedEl.value;
-    const curManors = +curManorsEl.value;
-    const curInfs = +curInfsEl.value;
-
-    const refBuildSpeed = 510.26;
-    const infirmaryRef = 2.66;
-    const manorRef = 4.20;
-
-    const manorsToBuild = Math.max(0, 15 - curManors);
-    const infsToBuild = Math.max(0, curInfs - 1);
-
-    const rebuildCost =
-        manorsToBuild * manorRef * (refBuildSpeed / buildSpeed) +
-        infsToBuild * infirmaryRef * (refBuildSpeed / buildSpeed);
-
-    const speedBefore = trainSpeed + curManors * 20;
-    const speedAfter = trainSpeed + 15 * 20;
-
-    const tBase = baseTimes[tier];
-
-    const before = speedups / (tBase / (1 + speedBefore / 100));
-    const after = Math.max(0, speedups - rebuildCost) / (tBase / (1 + speedAfter / 100));
-
-    const food = manorsToBuild * manorCost.food + infsToBuild * infirmCost.food;
-    const stone = manorsToBuild * manorCost.stone + infsToBuild * infirmCost.stone;
-    const wood = manorsToBuild * manorCost.wood + infsToBuild * infirmCost.wood;
-    const ore = manorsToBuild * manorCost.ore + infsToBuild * infirmCost.ore;
-
-    document.getElementById("rebuildCost").textContent = rebuildCost.toFixed(2);
-    document.getElementById("before").textContent = Math.floor(before).toLocaleString();
-    document.getElementById("after").textContent = Math.floor(after).toLocaleString();
-    document.getElementById("diff").textContent = Math.floor(after - before).toLocaleString();
-
-    document.getElementById("food").textContent = food.toLocaleString();
-    document.getElementById("stone").textContent = stone.toLocaleString();
-    document.getElementById("wood").textContent = wood.toLocaleString();
-    document.getElementById("ore").textContent = ore.toLocaleString();
-
-    document.getElementById("decision").innerHTML =
-        after > before
-        ? "<span class='yes'>YES – rebuild worth it</span>"
-        : "<span class='no'>NO – rebuild not worth it</span>";
-}
-
-const speedupsEl = document.getElementById("speedups");
-const trainSpeedEl = document.getElementById("trainSpeed");
-const buildSpeedEl = document.getElementById("buildSpeed");
-const curManorsEl = document.getElementById("curManors");
-const curInfsEl = document.getElementById("curInfs");
-
-document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+function setTier(t){
+tier=t;
+document.querySelectorAll(".tier-btn").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".tier-btn")[t-1].classList.add("active");
+document.getElementById("tierLabel").textContent="T"+t;
 calc();
+}
+
+function calc(){
+
+const speedups=+speedupsEl.value;
+const trainSpeed=+trainSpeedEl.value;
+const buildSpeed=+buildSpeedEl.value;
+const curManors=+curManorsEl.value;
+const curInfs=+curInfsEl.value;
+
+const refBuildSpeed=510.26;
+const infirmaryRef=2.66;
+const manorRef=4.20;
+
+const manorsToBuild=Math.max(0,15-curManors);
+const infsToBuild=Math.max(0,curInfs-1);
+
+const rebuildCost=
+manorsToBuild*manorRef*(refBuildSpeed/buildSpeed)+
+infsToBuild*infirmaryRef*(refBuildSpeed/buildSpeed);
+
+const speedBefore=trainSpeed+curManors*20;
+const speedAfter=trainSpeed+15*20;
+
+const tBase=baseTimes[tier];
+
+const before=speedups/(tBase/(1+speedBefore/100));
+const after=Math.floor(Math.max(0,speedups-rebuildCost)/(tBase/(1+speedAfter/100)));
+window.afterTroops = after;
+
+const food=manorsToBuild*manorCost.food+infsToBuild*infirmCost.food;
+const stone=manorsToBuild*manorCost.stone+infsToBuild*infirmCost.stone;
+const wood=manorsToBuild*manorCost.wood+infsToBuild*infirmCost.wood;
+const ore=manorsToBuild*manorCost.ore+infsToBuild*infirmCost.ore;
+
+document.getElementById("rebuildCost").textContent=rebuildCost.toFixed(2);
+document.getElementById("before").textContent=Math.floor(before).toLocaleString();
+document.getElementById("after").textContent=Math.floor(after).toLocaleString();
+document.getElementById("diff").textContent=Math.floor(after-before).toLocaleString();
+
+document.getElementById("food").textContent=food.toLocaleString();
+document.getElementById("stone").textContent=stone.toLocaleString();
+document.getElementById("wood").textContent=wood.toLocaleString();
+document.getElementById("ore").textContent=ore.toLocaleString();
+
+document.getElementById("decision").innerHTML=
+after>before
+? "<span class='yes'>YES – rebuild worth it</span>"
+: "<span class='no'>NO – rebuild not worth it</span>";
+
+calcTrainingCost();
+}
+
+function calcTrainingCost(){
+
+const troops = window.afterTroops || 0;
+if(!troops)return;
+
+let subsidy=+subsidyEl.value||0;
+
+const tierCap=tier<=2?40:30;
+if(subsidy>tierCap)subsidy=tierCap;
+
+const base=troopCosts[tier].base;
+const goldBase=troopCosts[tier].gold;
+
+const mult=(100-subsidy)/100;
+
+const res=base*mult;
+const gold=tier===1?0:goldBase*mult;
+
+let food=0,stone=0,wood=0,ore=0;
+
+const type=troopTypeEl.value;
+
+if(type==="inf"){food=res;wood=res;ore=res;}
+if(type==="rng"){food=res;stone=res;wood=res;}
+if(type==="cav"){food=res;stone=res;ore=res;}
+if(type==="sie"){food=res;stone=res;wood=res;ore=res;}
+
+document.getElementById("trainFood").textContent=Math.floor(food*troops).toLocaleString();
+document.getElementById("trainStone").textContent=Math.floor(stone*troops).toLocaleString();
+document.getElementById("trainWood").textContent=Math.floor(wood*troops).toLocaleString();
+document.getElementById("trainOre").textContent=Math.floor(ore*troops).toLocaleString();
+document.getElementById("trainGold").textContent=Math.floor(gold*troops).toLocaleString();
+}
+
+const speedupsEl=document.getElementById("speedups");
+const trainSpeedEl=document.getElementById("trainSpeed");
+const buildSpeedEl=document.getElementById("buildSpeed");
+const curManorsEl=document.getElementById("curManors");
+const curInfsEl=document.getElementById("curInfs");
+
+const subsidyEl=document.getElementById("subsidy");
+const troopTypeEl=document.getElementById("troopType");
+
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));
+[subsidyEl,troopTypeEl].forEach(e=>e.addEventListener("input",calcTrainingCost));
+
+calc();
+
 </script>
+
 </body>
 </html>
